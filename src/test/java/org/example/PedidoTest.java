@@ -12,8 +12,14 @@ public class PedidoTest {
     public void configurar() {
         pedido = new Pedido();
     }
-}
-@Test
-public void pedidoDeveNascerComValorZero() {
-    assertEquals(0.0, pedido.getValorTotal());
+    @Test
+    public void pedidoDeveNascerComValorZero() {
+        assertEquals(0.0, pedido.getValorTotal());
+    }
+    @Test
+    public void adicionarItemDeveSomarAoTotal(){
+        pedido.adicionarItem(50.0);
+        pedido.adicionarItem(30.0);
+        assertEquals(80.0, pedido.getValorTotal());
+    }
 }
